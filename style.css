@@ -1,0 +1,86 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Video stays centered */
+#video-container {
+  position: relative;
+  width: 50%;     
+  max-width: 700px;
+  perspective: 1200px;
+}
+
+#video-container video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+}
+
+/* Pop images */
+.pop-image {
+  position: absolute;
+  width: 140px;
+  top: 0;
+  right: 0;
+  pointer-events: auto;
+  cursor: pointer;
+
+  transform: translate(150%, -150%) scale(0.5) rotateY(90deg);
+  opacity: 0;
+
+  animation: flyInOut 3s ease-in-out forwards;
+}
+
+/* 🔥 More attractive 3D animation */
+@keyframes flyInOut {
+  0% {
+    transform: translate(150%, -150%) scale(0.5) rotateY(90deg);
+    opacity: 0;
+  }
+  30% {
+    transform: translate(50%, 20%) scale(1) rotateY(0deg);
+    opacity: 1;
+  }
+  50% {
+    /* Center of video with bounce + glow */
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1.4) rotateY(-20deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 20px #ff4444) drop-shadow(0 0 40px #ffffff);
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(1.25) rotateY(10deg);
+    filter: drop-shadow(0 0 15px #44aaff) drop-shadow(0 0 25px #ffffff);
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.3) rotateY(-10deg);
+    filter: drop-shadow(0 0 20px #ffcc00) drop-shadow(0 0 30px #ffffff);
+  }
+  100% {
+    transform: translate(150%, -150%) scale(0.5) rotateY(90deg);
+    opacity: 0;
+    filter: none;
+  }
+}
+
+/* Hover effect (extra interactivity) */
+.pop-image:hover {
+  transform: scale(1.5) rotateY(25deg);
+  transition: transform 0.3s ease, filter 0.3s ease;
+  filter: drop-shadow(0 0 25px #00ffcc) drop-shadow(0 0 40px #ffffff);
+}
