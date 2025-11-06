@@ -1,23 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Pop Project - 3D Pops</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Ad Design - Working Baseline</title>
 </head>
-<body>
-  <div id="page-wrap">
-    <div id="video-container">
-      <video id="bgVideo" autoplay muted loop>
-        <source src="pop_bg.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-      <!-- Overlay for images and particles -->
-      <div id="pop-layer"></div>
-    </div>
-  </div>
+<body style="margin:0;overflow:hidden;background:#000;">
+  <div id="video-container"></div>
 
+  <!-- Load Three.js -->
+  <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+
+  <!-- Main Script -->
   <script src="script.js"></script>
 </body>
 </html>

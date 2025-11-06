@@ -1,51 +1,66 @@
-/* Reset */
+/* ====== RESET ====== */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* ====== PAGE ====== */
 body {
-  background: black;
+  background: #000;
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100vh;
   overflow: hidden;
+  font-family: "Poppins", sans-serif;
 }
 
-/* Video stays centered */
+/* ====== VIDEO CONTAINER ====== */
 #video-container {
-  position: relative;
-  width: 50%;     
-  max-width: 700px;
-  perspective: 1200px;
+  position: relative;          /* allows absolute positioning for canvas */
+  width: 70%;
+  max-width: 900px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
 }
 
+/* ====== BACKGROUND VIDEO ====== */
 #video-container video {
+  position: relative;
+  z-index: 0;                  /* keep the video behind the 3D canvas */
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 12px;
-  box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+  border-radius: 20px;
+  filter: brightness(0.95) contrast(1.05);
 }
 
-/* Pop images */
+/* ====== WEBGL CANVAS (Three.js) ====== */
+#video-container canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;                 /* must be higher than the video */
+  pointer-events: none;        /* allows clicks to pass through to video or links */
+}
+
+/* ====== OPTIONAL FALLBACK IMAGES ====== */
 .pop-image {
   position: absolute;
   width: 140px;
   top: 0;
   right: 0;
-  pointer-events: auto;
   cursor: pointer;
-
   transform: translate(150%, -150%) scale(0.5) rotateY(90deg);
   opacity: 0;
-
   animation: flyInOut 3s ease-in-out forwards;
 }
 
-/* 🔥 More attractive 3D animation */
+/* ====== BACKUP 3D-LIKE ANIMATION (if JS fails) ====== */
 @keyframes flyInOut {
   0% {
     transform: translate(150%, -150%) scale(0.5) rotateY(90deg);
@@ -56,7 +71,6 @@ body {
     opacity: 1;
   }
   50% {
-    /* Center of video with bounce + glow */
     top: 40%;
     left: 50%;
     transform: translate(-50%, -50%) scale(1.4) rotateY(-20deg);
@@ -78,9 +92,22 @@ body {
   }
 }
 
-/* Hover effect (extra interactivity) */
+/* ====== OPTIONAL HOVER (for fallback images) ====== */
 .pop-image:hover {
   transform: scale(1.5) rotateY(25deg);
   transition: transform 0.3s ease, filter 0.3s ease;
   filter: drop-shadow(0 0 25px #00ffcc) drop-shadow(0 0 40px #ffffff);
+}
+
+/* ====== SOFT CONTAINER GLOW ====== */
+#video-container::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  left: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent 70%);
+  filter: blur(40px);
+  z-index: 0;
 }
